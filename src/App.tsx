@@ -4,6 +4,7 @@ import { SidebarToggleFloating } from "@/components/SidebarToggleFloating";
 import { Watermark } from "@/components/Watermark";
 import { Viewer } from "@/viewer/Viewer";
 import type { ViewerScene } from "@/viewer/ViewerScene";
+import { loadModels } from "@/core/models";
 import { openModelFile, openModelFromUrl } from "@/core/openModel";
 import { useViewerStore } from "@/store/viewerStore";
 import styles from "./App.module.css";
@@ -37,6 +38,16 @@ export default function App() {
 
   const handleSceneReady = useCallback((scene: ViewerScene) => {
     sceneRef.current = scene;
+
+    // Abre el modelo marcado como predeterminado en el catalogo, si existe.
+    loadModels()
+      .then((models) => {
+        const initial = models.find((m) => m.default);
+        if (initial && sceneRef.current === scene) void openModelFromUrl(initial.viewer, scene);
+      })
+      .catch(() => {
+        // Sin catalogo el visor simplemente inicia vacio.
+      });
   }, []);
 
   const handleRemoveMeasurement = useCallback((id: string) => {

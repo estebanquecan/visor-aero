@@ -38,5 +38,16 @@
     "viewer": "/rhino/A-2265%20Guia%203D.3dm",
     "download": "/rhino/A-2265%20Guia%203D.3dm",
     "tags": []
+  },
+  {
+    "id": "elefante-inflable-guia",
+    "name": "Elefante Inflable Guia",
+    "category": "General",
+    "description": "",
+    "thumbnail": "/thumbnails/elefante-inflable-guia.webp",
+    "viewer": "/rhino/Elefante%20Inflable%20Guia.3dm",
+    "download": "/rhino/Elefante%20Inflable%20Guia.3dm",
+    "tags": [],
+    "default": true
   }
 ]

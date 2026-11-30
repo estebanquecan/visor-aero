@@ -10,6 +10,8 @@ export interface Model3D {
   /** Archivo .3dm que se ofrece para descarga directa. */
   download: string;
   tags: string[];
+  /** Si es true, el visor abre este modelo automaticamente al iniciar. */
+  default?: boolean;
 }
 
 const MODELS_URL = "/data/models.json";
