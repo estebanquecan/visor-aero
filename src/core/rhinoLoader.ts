@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { Rhino3dmLoader } from "three/examples/jsm/loaders/3DMLoader.js";
+import { buildMissingBrepMeshes } from "./brepFallback";
 import type { LayerInfo } from "./types";
 
 /**
@@ -55,9 +56,21 @@ function getLoader(): Rhino3dmLoader {
 export async function loadRhinoModel(buffer: ArrayBuffer): Promise<LoadedModel> {
   const loader = getLoader();
 
+  // El loader transfiere (consume) el buffer al worker: se guarda una copia
+  // para el respaldo de Breps sin malla de render.
+  const fallbackBuffer = buffer.slice(0);
+
   const group = await new Promise<THREE.Group>((resolve, reject) => {
     loader.parse(buffer, (object) => resolve(object as THREE.Group), reject);
   });
+
+  try {
+    const missing = await buildMissingBrepMeshes(fallbackBuffer);
+    missing.forEach((mesh) => group.add(mesh));
+  } catch (error) {
+    // El respaldo es opcional: si falla, el modelo se muestra sin esos objetos.
+    console.warn("No se pudieron generar mallas para Breps sin malla de render", error);
+  }
 
   // Capas del documento (mismo orden de indice que usa layerIndex).
   const rawLayers = (group.userData.layers ?? []) as Array<{
