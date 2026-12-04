@@ -49,5 +49,15 @@
     "download": "/rhino/Elefante%20Inflable%20Guia.3dm",
     "tags": [],
     "default": true
+  },
+  {
+    "id": "co-26-2408-guia-3d",
+    "name": "CO-26-2408 Guia 3D",
+    "category": "General",
+    "description": "",
+    "thumbnail": "/thumbnails/co-26-2408-guia-3d.webp",
+    "viewer": "/rhino/CO-26-2408%20Guia%203D.3dm",
+    "download": "/rhino/CO-26-2408%20Guia%203D.3dm",
+    "tags": []
   }
 ]
