@@ -220,7 +220,12 @@ export class ViewerScene {
         };
         const layerId = object.userData.layerId as string | undefined;
         const layerColor = layerId ? layerColorById.get(layerId) : undefined;
-        const baseColor = (layerColor ?? original.color)?.clone() ?? new THREE.Color(0xaaaaaa);
+        // El negro puro (0,0,0) es el color por defecto de Rhino: se trata como "sin color".
+        const hasColor = (c?: THREE.Color): c is THREE.Color =>
+          !!c && (c.r > 0 || c.g > 0 || c.b > 0);
+        const baseColor = (
+          [layerColor, original.color].find(hasColor) ?? new THREE.Color(0xaaaaaa)
+        ).clone();
         original.dispose?.();
 
         const edgesGeometry = new THREE.EdgesGeometry(
