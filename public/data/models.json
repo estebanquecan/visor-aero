@@ -59,5 +59,15 @@
     "download": "/rhino/CO-26-2408%20Guia%203D.3dm",
     "tags": [],
     "default": true
+  },
+  {
+    "id": "a-2423-guia-3d",
+    "name": "A-2423 Guia 3D",
+    "category": "General",
+    "description": "",
+    "thumbnail": "/thumbnails/a-2423-guia-3d.webp",
+    "viewer": "/rhino/A-2423%20Guia%203D.3dm",
+    "download": "/rhino/A-2423%20Guia%203D.3dm",
+    "tags": []
   }
 ]
