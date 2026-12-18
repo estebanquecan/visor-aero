@@ -57,8 +57,7 @@
     "thumbnail": "/thumbnails/co-26-2408-guia-3d.webp",
     "viewer": "/rhino/CO-26-2408%20Guia%203D.3dm",
     "download": "/rhino/CO-26-2408%20Guia%203D.3dm",
-    "tags": [],
-    "default": true
+    "tags": []
   },
   {
     "id": "a-2423-guia-3d",
@@ -68,6 +67,7 @@
     "thumbnail": "/thumbnails/a-2423-guia-3d.webp",
     "viewer": "/rhino/A-2423%20Guia%203D.3dm",
     "download": "/rhino/A-2423%20Guia%203D.3dm",
-    "tags": []
+    "tags": [],
+    "default": true
   }
 ]
